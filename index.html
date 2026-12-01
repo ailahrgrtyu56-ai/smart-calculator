@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Math Calculator</title>
+  <!-- ربط ملف التصميم -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>Smart Math Calculator</h1>
+      <p>Mathematics Department Project</p>
+    </header>
+
+    <!-- شريط التنقل بين الأدوات -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-target="calc-section">Calculator</button>
+      <button class="tab-btn" data-target="stats-section">Statistics</button>
+      <button class="tab-btn" data-target="angles-section">Angle Converter</button>
+      <button class="tab-btn" data-target="numerical-section">Numerical Methods</button>
+    </nav>
+
+    <!-- 1. قسم الآلة الحاسبة الأساسية وسجل العمليات -->
+    <section id="calc-section" class="tool-section active">
+      <div class="calc-layout">
+        <div class="calculator-box">
+          <input type="text" id="display" readonly placeholder="0">
+          <div class="buttons-grid">
+            <button class="btn action" data-val="C">C</button>
+            <button class="btn action" data-val="DEL">⌫</button>
+            <button class="btn op" data-val="^">xʸ</button>
+            <button class="btn op" data-val="sqrt">√</button>
+
+            <button class="btn num" data-val="7">7</button>
+            <button class="btn num" data-val="8">8</button>
+            <button class="btn num" data-val="9">9</button>
+            <button class="btn op" data-val="/">÷</button>
+
+            <button class="btn num" data-val="4">4</button>
+            <button class="btn num" data-val="5">5</button>
+            <button class="btn num" data-val="6">6</button>
+            <button class="btn op" data-val="*">×</button>
+
+            <button class="btn num" data-val="1">1</button>
+            <button class="btn num" data-val="2">2</button>
+            <button class="btn num" data-val="3">3</button>
+            <button class="btn op" data-val="-">−</button>
+
+            <button class="btn num" data-val="0">0</button>
+            <button class="btn num" data-val=".">.</button>
+            <button class="btn equal" data-val="=">=</button>
+            <button class="btn op" data-val="+">+</button>
+          </div>
+        </div>
+
+        <!-- سجل العمليات -->
+        <div class="history-box">
+          <div class="history-header">
+            <h3>History</h3>
+            <button id="clear-history">Clear</button>
+          </div>
+          <ul id="history-list">
+            <li class="empty-msg">No calculations yet</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم حاسبة الإحصاء -->
+    <section id="stats-section" class="tool-section">
+      <h2>Descriptive Statistics</h2>
+      <p class="hint">Enter numbers separated by commas (e.g., 10, 15, 20, 20, 25)</p>
+      <input type="text" id="stats-input" placeholder="12, 15, 18, 22, 25">
+      <button id="calc-stats-btn" class="primary-btn">Calculate Statistics</button>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Mean (المتوسط)</span><strong id="res-mean">-</strong></div>
+        <div class="result-card"><span>Median (الوسيط)</span><strong id="res-median">-</strong></div>
+        <div class="result-card"><span>Mode (المنوال)</span><strong id="res-mode">-</strong></div>
+        <div class="result-card"><span>Std Deviation (الانحراف)</span><strong id="res-std">-</strong></div>
+      </div>
+    </section>
+
+    <!-- 3. قسم تحويل الزوايا -->
+    <section id="angles-section" class="tool-section">
+      <h2>Angle Converter</h2>
+      <div class="converter-box">
+        <div class="input-group">
+          <label for="deg-input">Degrees (°)</label>
+          <input type="number" id="deg-input" placeholder="e.g. 180">
+        </div>
+        <div class="swap-icon">⇄</div>
+        <div class="input-group">
+          <label for="rad-input">Radians (rad)</label>
+          <input type="number" id="rad-input" placeholder="e.g. 3.14159">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. قسم الطرق العددية -->
+    <section id="numerical-section" class="tool-section">
+      <h2>Bisection Method (Root Finding)</h2>
+      <p class="hint">Find root of f(x) = 0 in interval [a, b] (Use x, +, -, *, /, ^, sin, cos)</p>
+      <div class="num-inputs">
+        <input type="text" id="eq-input" value="x^3 - x - 2" placeholder="f(x), e.g. x^3 - x - 2">
+        <div class="row-inputs">
+          <input type="number" id="a-input" value="1" placeholder="a (start)">
+          <input type="number" id="b-input" value="2" placeholder="b (end)">
+          <input type="number" id="tol-input" value="0.001" step="0.0001" placeholder="Tolerance">
+        </div>
+        <button id="solve-bisection-btn" class="primary-btn">Find Root</button>
+      </div>
+
+      <div id="bisection-result" class="status-box"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Iter</th>
+              <th>a</th>
+              <th>b</th>
+              <th>c (Mid)</th>
+              <th>f(c)</th>
+            </tr>
+          </thead>
+          <tbody id="bisection-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ربط ملفات الجافاسكريبت -->
+  <script src="calculator.js"></script>
+  <script src="tools.js"></script>
+</body>
+</html>
